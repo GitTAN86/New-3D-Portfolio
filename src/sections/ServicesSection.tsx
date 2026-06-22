@@ -1,41 +1,12 @@
 import React from 'react';
 import { FadeIn } from '../components/FadeIn';
+import type { ServiceItem } from '../data/portfolioData';
 
-interface ServiceItem {
-  num: string;
-  name: string;
-  desc: string;
+interface ServicesSectionProps {
+  services: ServiceItem[];
 }
 
-const SERVICES: ServiceItem[] = [
-  {
-    num: '01',
-    name: '3D Modeling',
-    desc: 'Creation of detailed objects, characters, or environments tailored to specific client needs, ideal for games, products, and visualizations.',
-  },
-  {
-    num: '02',
-    name: 'Rendering',
-    desc: 'High-quality, photorealistic renders that showcase designs with custom lighting, textures, and materials to bring concepts to life.',
-  },
-  {
-    num: '03',
-    name: 'Motion Design',
-    desc: 'Dynamic animations and motion graphics that add energy and storytelling to brands, products, and digital experiences.',
-  },
-  {
-    num: '04',
-    name: 'Branding',
-    desc: 'Crafting cohesive visual identities -- from logos to full brand systems -- that communicate a clear and memorable presence.',
-  },
-  {
-    num: '05',
-    name: 'Web Design',
-    desc: 'Designing clean, modern, and conversion-focused websites with attention to layout, typography, and user experience.',
-  },
-];
-
-export const ServicesSection: React.FC = () => {
+export const ServicesSection: React.FC<ServicesSectionProps> = ({ services }) => {
   return (
     <section
       id="services"
@@ -54,7 +25,7 @@ export const ServicesSection: React.FC = () => {
 
         {/* Services Staggered List */}
         <div className="flex flex-col border-t border-[rgba(12,12,12,0.15)]">
-          {SERVICES.map((srv, i) => (
+          {services.map((srv, i) => (
             <FadeIn
               key={srv.num}
               delay={i * 0.1}

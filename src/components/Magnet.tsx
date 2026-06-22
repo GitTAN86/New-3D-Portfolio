@@ -65,8 +65,10 @@ export const Magnet: React.FC<MagnetProps> = ({
   };
 
   return (
-    <div ref={ref} style={style} className={className}>
-      {children}
+    <div ref={ref} className={className}>
+      <div style={style} className="w-full h-full">
+        {children}
+      </div>
     </div>
   );
 };
